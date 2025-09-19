@@ -17,13 +17,34 @@ export const Footer: GlobalConfig = {
           appearances: false,
         }),
       ],
-      maxRows: 6,
       admin: {
         initCollapsed: true,
         components: {
           RowLabel: '@/Footer/RowLabel#RowLabel',
         },
       },
+    },
+    {
+      name: 'companyLogo',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      name: 'socials',
+      type: 'array',
+      fields: [
+        {
+          name: 'logo',
+          type: 'upload',
+          relationTo: 'media',
+        },
+        link({
+          appearances: false,
+          overrides: {
+            name: 'socialLink',
+          },
+        }),
+      ],
     },
   ],
   hooks: {

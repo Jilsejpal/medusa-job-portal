@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { link } from '@/fields/link'
 import { revalidateHeader } from './hooks/revalidateHeader'
+import { linkGroup } from '@/fields/linkGroup'
 
 export const Header: GlobalConfig = {
   slug: 'header',
@@ -9,6 +10,11 @@ export const Header: GlobalConfig = {
     read: () => true,
   },
   fields: [
+    {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'media',
+    },
     {
       name: 'navItems',
       type: 'array',
@@ -25,6 +31,12 @@ export const Header: GlobalConfig = {
         },
       },
     },
+    linkGroup({
+      appearances: ['default', 'outline'],
+      overrides: {
+        maxRows: 1,
+      },
+    }),
   ],
   hooks: {
     afterChange: [revalidateHeader],

@@ -1,6 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
 @layer base {
   h1,
@@ -16,6 +16,22 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
+
+    --background-base: 0 0% 100%;
+    --background-base-hover: 240 5% 96%;
+
+    --background-component: 0 0% 98%;
+    --background-component-hover: 240 5% 96%;
+
+    --background-disabled: 240 5% 96%;
+
+    --background-subtle: 0 0% 98%;
+    --background-subtle-hover: 240 5% 96%;
+
+    --border-base: 240 5% 90%;
+    --border-danger: 337 81% 41%;
+    --border-error: 348 83% 50%;
+    --border-interactive: 217 91% 60%;
 
     --card: 240 5% 96%;
     --card-foreground: 222.2 84% 4.9%;
@@ -52,6 +68,22 @@
   [data-theme='dark'] {
     --background: 0 0% 0%;
     --foreground: 210 40% 98%;
+
+    --background-base: 240 5% 11%;
+    --background-base-hover: 240 6% 16%;
+
+    --background-component: 240 6% 16%;
+    --background-component-hover: 240 4% 25%;
+
+    --background-disabled: 240 5% 96%;
+
+    --background-subtle: 0 0% 98%;
+    --background-subtle-hover: 240 5% 96%;
+
+    --border-base: 240 5% 90%;
+    --border-danger: 337 81% 41%;
+    --border-error: 348 83% 50%;
+    --border-interactive: 217 91% 60%;
 
     --card: 0 0% 4%;
     --card-foreground: 210 40% 98%;
@@ -93,6 +125,34 @@
   }
 }
 
+@layer utilities {
+  /* Background utilities */
+  .background-base {
+    background-color: hsl(var(--background-base));
+  }
+  .background-base-hover {
+    background-color: hsl(var(--background-base-hover));
+  }
+  .background-component {
+    background-color: hsl(var(--background-component));
+  }
+  .background-component-hover {
+    background-color: hsl(var(--background-component-hover));
+  }
+  .background-disabled {
+    background-color: hsl(var(--background-disabled));
+  }
+  .background-subtle {
+    background-color: hsl(var(--background-subtle));
+  }
+  .background-subtle-hover {
+    background-color: hsl(var(--background-subtle-hover));
+  }
+  .border-base {
+    border-color: hsl(var(--border-base));
+  }
+}
+
 html {
   opacity: 0;
 }
@@ -100,4 +160,141 @@ html {
 html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
+}
+
+.text-heading1 {
+  font-size: clamp(2.63rem /* 42.08px */, 2vw + 2.38rem /* 38.08px */, 3.88rem /* 62.08px */);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 900;
+}
+
+.text-heading2 {
+  font-size: clamp(2.25rem /* 36px */, 2vw + 2rem /* 32px */, 3rem /* 48px */);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+}
+
+.text-heading3 {
+  font-size: clamp(1.88rem /* 30.08px */, 2vw + 1.63rem /* 26.08px */, 2.5rem /* 40px */);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  font-weight: 700;
+}
+
+.text-heading4 {
+  font-size: clamp(1.63rem /* 26.08px */, 2vw + 1.38rem /* 22.08px */, 2.13rem /* 34.08px */);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.text-heading5 {
+  font-size: clamp(1.38rem /* 22.08px */, 2vw + 1.13rem /* 18.08px */, 1.75rem /* 28px */);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.text-heading6 {
+  font-size: clamp(1.13rem /* 18.08px */, 2vw + 0.88rem /* 14.08px */, 1.38rem /* 22.08px */);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.text-body {
+  font-size: 1rem /* 16px */;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+.prose {
+  /* HEADINGS */
+  & h1 {
+    @apply text-heading1 font-semibold lg:text-5xl mb-6;
+  }
+  & h2 {
+    @apply text-heading2 font-semibold;
+  }
+  & h3 {
+    @apply text-heading3 font-semibold;
+  }
+  & h4 {
+    @apply text-heading4 font-semibold;
+  }
+  & h5 {
+    @apply text-heading5 font-semibold;
+  }
+  & h6 {
+    @apply text-heading6 font-semibold;
+  }
+
+  /* LINKS */
+  & a {
+    @apply text-blue-600 no-underline hover:underline;
+  }
+
+  & ul {
+    @apply list-disc pl-6;
+  }
+  & ol {
+    @apply list-decimal pl-6;
+  }
+  & li {
+    @apply mb-2;
+  }
+
+  ul li::marker {
+    color: black;
+  }
+
+  & blockquote {
+    @apply border-none p-4 rounded-3xl text-xl leading-[1.5em] not-italic text-black text-center font-medium;
+    & p {
+      @apply text-xl leading-[1.5em] not-italic text-black text-center font-medium;
+    }
+  }
+
+  & pre {
+    @apply rounded-md p-4 overflow-x-auto;
+  }
+  & code {
+    @apply px-1 py-0.5 rounded text-sm font-mono;
+  }
+
+  & table {
+    @apply w-full border-collapse;
+  }
+  & th,
+  & td {
+    @apply border;
+  }
+  & th {
+    @apply font-semibold;
+  }
+
+  /* IMAGES */
+  & img {
+    @apply block max-w-full;
+  }
+
+  /* HR */
+  & hr {
+    @apply border-t;
+  }
+
+  /* EMPHASIS */
+  & strong {
+    @apply font-bold;
+  }
+  & em {
+    @apply italic;
+  }
+  & del {
+    @apply line-through;
+  }
+
+  /* IFRAME */
+  & iframe {
+    @apply block mx-auto w-full aspect-video my-10 rounded-3xl;
+  }
 }

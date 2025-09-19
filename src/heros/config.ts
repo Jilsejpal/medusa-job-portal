@@ -1,13 +1,21 @@
 import type { Field } from 'payload'
 
 import {
+  AlignFeature,
+  BlocksFeature,
   FixedToolbarFeature,
   HeadingFeature,
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import {
+  TextColorFeature,
+  TextFontFamilyFeature,
+  TextSizeFeature,
+} from 'payload-lexical-typography'
 
 import { linkGroup } from '@/fields/linkGroup'
+import { MediaBlock } from '@/blocks/MediaBlock/config'
 
 export const hero: Field = {
   name: 'hero',
@@ -45,9 +53,31 @@ export const hero: Field = {
         features: ({ rootFeatures }) => {
           return [
             ...rootFeatures,
-            HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
+            AlignFeature(),
+            TextSizeFeature(),
+            TextColorFeature({
+              colors: ['#FFFFFF', '#000000', '#FF0000', '#686868', '#333333'],
+            }),
+            HeadingFeature({
+              enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+            }),
+            TextFontFamilyFeature({
+              fontFamilies: [
+                {
+                  value: 'Inter',
+                  label: 'Inter',
+                },
+                {
+                  value: 'Roboto_Mono',
+                  label: 'Roboto_Mono',
+                },
+              ],
+            }),
             FixedToolbarFeature(),
             InlineToolbarFeature(),
+            BlocksFeature({
+              blocks: [MediaBlock],
+            }),
           ]
         },
       }),

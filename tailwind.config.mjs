@@ -1,13 +1,19 @@
 import tailwindcssAnimate from 'tailwindcss-animate'
 import typography from '@tailwindcss/typography'
+import { createRequire } from 'module'
+const require = createRequire(import.meta.url)
+const { fontFamily } = require('tailwindcss/defaultTheme')
+const medusaUiPreset = require('@medusajs/ui-preset')
 
 /** @type {import('tailwindcss').Config} */
 const config = {
+  presets: [medusaUiPreset],
   content: [
     './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
+    './src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/@medusajs/ui/dist/**/*.{js,ts,jsx,tsx}',
   ],
   darkMode: ['selector', '[data-theme="dark"]'],
   plugins: [tailwindcssAnimate, typography],
@@ -50,11 +56,11 @@ const config = {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-      },
+      // borderRadius: {
+      //   lg: 'var(--radius)',
+      //   md: 'calc(var(--radius) - 2px)',
+      //   sm: 'calc(var(--radius) - 4px)',
+      // },
       colors: {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
@@ -94,8 +100,8 @@ const config = {
         warning: 'hsl(var(--warning))',
       },
       fontFamily: {
-        mono: ['var(--font-geist-mono)'],
-        sans: ['var(--font-geist-sans)'],
+        inter: ['var(--font-inter)', ...fontFamily.sans],
+        roboto_mono: ['var(--font-roboto-mono)', ...fontFamily.sans],
       },
       keyframes: {
         'accordion-down': {
