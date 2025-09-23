@@ -58,6 +58,14 @@ export const Archive: Block = {
           label: 'Faqs',
           value: 'faqs',
         },
+        {
+          label: 'Testimonials',
+          value: 'testimonials',
+        },
+        {
+          label: 'Blogs',
+          value: 'blogs',
+        },
       ],
     },
     {
@@ -88,7 +96,7 @@ export const Archive: Block = {
       },
       hasMany: true,
       label: 'Selection',
-      relationTo: ['posts', 'faqs'],
+      relationTo: ['posts', 'faqs', 'testimonials', 'blogs'],
     },
   ],
   labels: {

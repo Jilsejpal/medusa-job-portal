@@ -28,7 +28,7 @@ const FaqSection = ({ faqs }: Props) => {
   const filteredData = faqs.filter((faq) => !faq.draft)
 
   return (
-    <section className="flex flex-col justify-center items-center gap-10 py-4">
+    <div className="container flex flex-col justify-center items-center gap-10 py-4">
       <div
         className="max-w-3xl w-full animate-fade-in-up space-y-10"
         style={{
@@ -59,7 +59,7 @@ const FaqSection = ({ faqs }: Props) => {
           </Accordion>
         </div>
       </div>
-    </section>
+    </div>
   )
 }
 

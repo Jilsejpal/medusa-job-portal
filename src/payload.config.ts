@@ -17,6 +17,31 @@ import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { Faqs } from './collections/Faqs'
+import { Testimonials } from './collections/Testimonials'
+import { Blogs } from './collections/Blogs'
+import { ContractorInfo } from './collections/ContractorInfo'
+import { ConsultantInfoFreelancerInfo } from './collections/ConsultantInfoFreelancerInfo'
+import { EntityType } from './collections/EntityType'
+import { JobTitle } from './collections/JobTitle'
+import { SalaryRange } from './collections/SalaryRange'
+import { Experience } from './collections/Experience'
+import { TrainerInfo } from './collections/TrainerInfo'
+import { SocilaMedia } from './collections/SocialMedia'
+import { Skills } from './collections/Skills'
+import { Projects } from './collections/Projects'
+import { jobLocation } from './collections/jobLocation'
+import { JobCategory } from './collections/JobCategory'
+import { IndustrySpecialization } from './collections/IndustrySpecialization'
+import { CompanyInfo } from './collections/CompanyInfo'
+import { Contact } from './collections/Contact'
+import { Qualifications } from './collections/Qualifications'
+import { JobSeekerInfo } from './collections/JobSeekerInfo'
+import { CampusPlacementInfo } from './collections/CampusPlacementInfo'
+import { Profile } from './collections/Profile'
+import { JobPost } from './collections/JobPost'
+import { JobApplication } from './collections/JobApplication'
+import { Inquiry } from './collections/Inquiry'
+import { Newsletter } from './collections/Newsletter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -65,7 +90,39 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URI || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users, Faqs],
+  collections: [
+    Pages,
+    Posts,
+    Media,
+    Categories,
+    Users,
+    Faqs,
+    Testimonials,
+    Blogs,
+    ContractorInfo,
+    ConsultantInfoFreelancerInfo,
+    EntityType,
+    JobTitle,
+    SalaryRange,
+    Experience,
+    TrainerInfo,
+    SocilaMedia,
+    Skills,
+    Projects,
+    jobLocation,
+    JobCategory,
+    IndustrySpecialization,
+    CompanyInfo,
+    Contact,
+    Qualifications,
+    JobSeekerInfo,
+    CampusPlacementInfo,
+    Profile,
+    JobPost,
+    JobApplication,
+    Inquiry,
+    Newsletter,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [

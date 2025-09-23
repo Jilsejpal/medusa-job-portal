@@ -1,7 +1,7 @@
 import type { CheckboxField } from '@payloadcms/plugin-form-builder/types'
-import type { FieldErrorsImpl, FieldValues, UseFormRegister } from 'react-hook-form'
+import type { Control, FieldErrorsImpl, FieldValues, UseFormRegister } from 'react-hook-form'
 
-import { useFormContext } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 
 import { Checkbox as CheckboxUi } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -9,37 +9,58 @@ import React from 'react'
 
 import { Error } from '../Error'
 import { Width } from '../Width'
+import { mapRules } from '@/utilities/rules'
 
 export const Checkbox: React.FC<
   CheckboxField & {
     errors: Partial<FieldErrorsImpl>
     register: UseFormRegister<FieldValues>
+    rules: any
+    localName: string
+    control: Control
+    disabled: boolean
   }
-> = ({ name, defaultValue, errors, label, register, required, width }) => {
-  const props = register(name, { required: required })
-  const { setValue } = useFormContext()
+> = ({ name, control, defaultValue, errors, label, rules, width, localName, disabled }) => {
+  const appliedRules = mapRules(rules)
+  // const props = register(name, appliedRules)
+  // const { setValue } = useFormContext()
 
   return (
     <Width width={width}>
       <div className="flex items-center gap-2">
-        <CheckboxUi
-          defaultChecked={defaultValue}
-          id={name}
-          {...props}
-          onCheckedChange={(checked) => {
-            setValue(props.name, checked)
+        <Controller
+          control={control}
+          defaultValue={defaultValue}
+          name={name}
+          rules={appliedRules}
+          render={({ field: { onChange, value, name, ref } }) => {
+            return (
+              <CheckboxUi
+                defaultChecked={defaultValue}
+                id={name}
+                checked={!!value}
+                // {...props}
+                onCheckedChange={(checked) => {
+                  onChange(checked)
+                }}
+                disabled={disabled}
+                ref={ref}
+              />
+            )
           }}
         />
-        <Label htmlFor={name}>
-          {required && (
-            <span className="required">
-              * <span className="sr-only">(required)</span>
-            </span>
-          )}
-          {label}
-        </Label>
+        <div className="flex gap-1 items-end">
+          <Label htmlFor={name}>
+            {label}{' '}
+            {appliedRules?.required?.value === 'true' && (
+              <span className="required text-red-500">
+                * <span className="sr-only">(required)</span>
+              </span>
+            )}
+          </Label>
+        </div>
       </div>
-      {errors[name] && <Error name={name} />}
+      {(errors[name] || errors[localName]) && <Error errors={errors} name={localName || name} />}
     </Width>
   )
 }

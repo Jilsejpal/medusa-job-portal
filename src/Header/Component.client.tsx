@@ -9,7 +9,7 @@ import { ImageMedia } from '@/components/Media/ImageMedia'
 import { CMSLink } from '@/components/Link'
 import { Drawer, IconButton } from '@medusajs/ui'
 import { ArrowUpRightMicro, BarsThree, XMark } from '@medusajs/icons'
-import CustomButton from '@/components/CustomButton'
+import CustomLinkButton from '@/components/CustomLinkButton'
 
 interface HeaderClientProps {
   data: Header
@@ -68,7 +68,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
           <div className="hidden lg:flex items-center gap-8">
             {data.links &&
               data.links.map((link) => {
-                return <CustomButton link={link} key={link.id} />
+                return <CustomLinkButton link={link} key={link.id} />
               })}
           </div>
           <div className="lg:hidden">

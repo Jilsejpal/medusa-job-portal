@@ -6,7 +6,14 @@ export const Width: React.FC<{
   width?: number | string
 }> = ({ children, className, width }) => {
   return (
-    <div className={className} style={{ maxWidth: width ? `${width}%` : undefined }}>
+    <div className={className} style={{ width: '100%', padding: '0.5rem' }}>
+      <style jsx>{`
+        @media (min-width: 640px) {
+          div {
+            max-width: ${width ? `${width}%` : '100%'};
+          }
+        }
+      `}</style>
       {children}
     </div>
   )

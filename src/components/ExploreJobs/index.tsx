@@ -1,4 +1,4 @@
-import CustomButton from '@/components/CustomButton'
+import CustomLinkButton from '@/components/CustomLinkButton'
 import JobTypeCard from '@/components/JobTypeCard'
 import RichText from '@/components/RichText'
 import { Media, Page, Post } from '@/payload-types'
@@ -81,7 +81,7 @@ const ExploreJobs = ({ richText, buttonLink, type }: Props) => {
         )}
         {buttonLink &&
           buttonLink.map((item) => {
-            return <CustomButton link={item} key={item.id} />
+            return <CustomLinkButton link={item} key={item.id} />
           })}
       </div>
       <JobTypeCard type={type} />

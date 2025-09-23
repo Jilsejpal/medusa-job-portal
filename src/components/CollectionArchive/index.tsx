@@ -3,6 +3,8 @@ import React from 'react'
 
 import { Card, CardPostData } from 'src/components/Card'
 import FaqSection from '../FaqSection'
+import TestimonialSection from '../TestimonialSection'
+import BlogSection from '../BlogSection'
 
 export type Props = {
   data: CardPostData[] | any[]
@@ -27,6 +29,8 @@ export const CollectionArchive: React.FC<Props> = (props) => {
     .filter((x: any) => x.relationTo === 'faqs')
     .map((x: any) => x.value)
 
+  console.log('testimonials', testimonials)
+
   return (
     <div>
       {selectedCollection === 'posts' &&
@@ -49,43 +53,37 @@ export const CollectionArchive: React.FC<Props> = (props) => {
             </div>
           </div>
         )}
-      {/* {selectedCollection === "blogs" &&
-        (populateBy === "collection" || populateBy === "selection") && (
+      {selectedCollection === 'blogs' &&
+        (populateBy === 'collection' || populateBy === 'selection') && (
           <>
-            {selectedCollection === "blogs" && populateBy === "collection" ? (
+            {selectedCollection === 'blogs' && populateBy === 'collection' ? (
               <BlogSection
                 slug={slug}
-                data={data as BlogsSelect[]}
+                data={data as any[]}
                 selectedCollection={selectedCollection}
-                pageSize={pageSize}
               />
             ) : (
               <BlogSection
                 slug={slug}
-                data={blogs as BlogsSelect[]}
+                data={blogs as any[]}
                 selectedCollection={selectedCollection}
-                pageSize={pageSize}
               />
             )}
           </>
         )}
-      {selectedCollection === "testimonials" &&
-        (populateBy === "collection" || populateBy === "selection") && (
+      {selectedCollection === 'testimonials' &&
+        (populateBy === 'collection' || populateBy === 'selection') && (
           <>
-            {selectedCollection === "testimonials" &&
-            populateBy === "collection" ? (
-              <TestimonialSection
-                data={data as TestimonialsSelect[]}
-                selectedCollection={selectedCollection}
-              />
+            {selectedCollection === 'testimonials' && populateBy === 'collection' ? (
+              <TestimonialSection data={data as any[]} selectedCollection={selectedCollection} />
             ) : (
               <TestimonialSection
-                data={testimonials as TestimonialsSelect[]}
+                data={testimonials as any[]}
                 selectedCollection={selectedCollection}
               />
             )}
           </>
-        )} */}
+        )}
       {selectedCollection === 'faqs' &&
         (populateBy === 'collection' || populateBy === 'selection') && (
           <>

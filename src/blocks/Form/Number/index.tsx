@@ -1,36 +1,57 @@
 import type { TextField } from '@payloadcms/plugin-form-builder/types'
-import type { FieldErrorsImpl, FieldValues, UseFormRegister } from 'react-hook-form'
-
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import React from 'react'
-
-import { Error } from '../Error'
 import { Width } from '../Width'
+import { Label } from '@/components/ui/label'
+import { Error } from '../Error'
+import { FieldErrorsImpl, FieldValues, UseFormRegister } from 'react-hook-form'
+import { mapRules } from '@/utilities/rules'
+import { RulesFromPayload } from '../Component'
 export const Number: React.FC<
   TextField & {
     errors: Partial<FieldErrorsImpl>
     register: UseFormRegister<FieldValues>
+    rules: RulesFromPayload
+    localName: string
+    placeholder: string
+    disabled: boolean
   }
-> = ({ name, defaultValue, errors, label, register, required, width }) => {
+> = ({
+  name,
+  defaultValue,
+  width,
+  label,
+  errors,
+  rules,
+  register,
+  localName,
+  placeholder,
+  disabled,
+  // ...field
+}) => {
+  const appliedRules = mapRules(rules)
   return (
     <Width width={width}>
-      <Label htmlFor={name}>
-        {label}
-
-        {required && (
-          <span className="required">
-            * <span className="sr-only">(required)</span>
-          </span>
-        )}
-      </Label>
-      <Input
-        defaultValue={defaultValue}
-        id={name}
-        type="number"
-        {...register(name, { required })}
-      />
-      {errors[name] && <Error name={name} />}
+      <div className="flex flex-col gap-2">
+        <div className="flex gap-1">
+          <Label htmlFor={name}>{label}</Label>
+          {appliedRules?.required?.value === 'true' && (
+            <span className="required text-red-500">
+              * <span className="sr-only">(required)</span>
+            </span>
+          )}
+        </div>
+        <Input
+          defaultValue={defaultValue}
+          id={name}
+          type="number"
+          placeholder={placeholder}
+          // {...field}
+          {...register(name, appliedRules)}
+          disabled={disabled}
+        />
+        {(errors[name] || errors[localName]) && <Error errors={errors} name={localName || name} />}
+      </div>
     </Width>
   )
 }

@@ -73,6 +73,31 @@ export interface Config {
     categories: Category;
     users: User;
     faqs: Faq;
+    testimonials: Testimonial;
+    blogs: Blog;
+    contractorInfo: ContractorInfo;
+    'consultantInfo-freelancerInfo': ConsultantInfoFreelancerInfo;
+    entityType: EntityType;
+    jobTitle: JobTitle;
+    salaryRange: SalaryRange;
+    experience: Experience;
+    trainerInfo: TrainerInfo;
+    socialmedia: Socialmedia;
+    skills: Skill;
+    project: Project;
+    jobLocation: JobLocation;
+    jobCategory: JobCategory;
+    industySpecialization: IndustySpecialization;
+    companyInfo: CompanyInfo;
+    contact: Contact;
+    jobQualifications: JobQualification;
+    jobSeekerInfo: JobSeekerInfo;
+    campusPlacementInfo: CampusPlacementInfo;
+    profile: Profile;
+    jobPost: JobPost;
+    jobApplication: JobApplication;
+    inquiry: Inquiry;
+    newsletter: Newsletter;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -90,6 +115,31 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    blogs: BlogsSelect<false> | BlogsSelect<true>;
+    contractorInfo: ContractorInfoSelect<false> | ContractorInfoSelect<true>;
+    'consultantInfo-freelancerInfo': ConsultantInfoFreelancerInfoSelect<false> | ConsultantInfoFreelancerInfoSelect<true>;
+    entityType: EntityTypeSelect<false> | EntityTypeSelect<true>;
+    jobTitle: JobTitleSelect<false> | JobTitleSelect<true>;
+    salaryRange: SalaryRangeSelect<false> | SalaryRangeSelect<true>;
+    experience: ExperienceSelect<false> | ExperienceSelect<true>;
+    trainerInfo: TrainerInfoSelect<false> | TrainerInfoSelect<true>;
+    socialmedia: SocialmediaSelect<false> | SocialmediaSelect<true>;
+    skills: SkillsSelect<false> | SkillsSelect<true>;
+    project: ProjectSelect<false> | ProjectSelect<true>;
+    jobLocation: JobLocationSelect<false> | JobLocationSelect<true>;
+    jobCategory: JobCategorySelect<false> | JobCategorySelect<true>;
+    industySpecialization: IndustySpecializationSelect<false> | IndustySpecializationSelect<true>;
+    companyInfo: CompanyInfoSelect<false> | CompanyInfoSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
+    jobQualifications: JobQualificationsSelect<false> | JobQualificationsSelect<true>;
+    jobSeekerInfo: JobSeekerInfoSelect<false> | JobSeekerInfoSelect<true>;
+    campusPlacementInfo: CampusPlacementInfoSelect<false> | CampusPlacementInfoSelect<true>;
+    profile: ProfileSelect<false> | ProfileSelect<true>;
+    jobPost: JobPostSelect<false> | JobPostSelect<true>;
+    jobApplication: JobApplicationSelect<false> | JobApplicationSelect<true>;
+    inquiry: InquirySelect<false> | InquirySelect<true>;
+    newsletter: NewsletterSelect<false> | NewsletterSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -599,7 +649,7 @@ export interface ArchiveBlock {
     [k: string]: unknown;
   } | null;
   populateBy?: ('collection' | 'selection') | null;
-  relationTo?: ('posts' | 'faqs') | null;
+  relationTo?: ('posts' | 'faqs' | 'testimonials' | 'blogs') | null;
   categories?: (number | Category)[] | null;
   limit?: number | null;
   selectedDocs?:
@@ -611,6 +661,14 @@ export interface ArchiveBlock {
         | {
             relationTo: 'faqs';
             value: number | Faq;
+          }
+        | {
+            relationTo: 'testimonials';
+            value: number | Testimonial;
+          }
+        | {
+            relationTo: 'blogs';
+            value: number | Blog;
           }
       )[]
     | null;
@@ -627,6 +685,68 @@ export interface Faq {
   question: string;
   answer: string;
   draft?: boolean | null;
+  publishedAt?: string | null;
+  slug?: string | null;
+  slugLock?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  name: string;
+  designation: string;
+  rating: number;
+  image?: (number | null) | Media;
+  review: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogs".
+ */
+export interface Blog {
+  id: number;
+  title: string;
+  category: number | Category;
+  blogImage: number | Media;
+  hero: {
+    title: string;
+    side?: ('left' | 'right') | null;
+    variant?: ('image' | 'text' | 'bannerBlogDetailPage') | null;
+    description?: string | null;
+    image?: (number | null) | Media;
+  };
+  pageContent: {
+    content: {
+      root: {
+        type: string;
+        children: {
+          type: string;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
   publishedAt?: string | null;
   slug?: string | null;
   slugLock?: boolean | null;
@@ -836,6 +956,501 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contractorInfo".
+ */
+export interface ContractorInfo {
+  id: number;
+  industryType?: string | null;
+  services?: string | null;
+  licenseImage?: (number | Media)[] | null;
+  rate?: string | null;
+  availability?: string | null;
+  epfEsicPtRegistrations?: boolean | null;
+  labourLicense?: boolean | null;
+  safetyComplianceCertificates?: boolean | null;
+  labourTaxComplianceDeclaration?: boolean | null;
+  noChildLabourMinimumWageDeclaration?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consultantInfo-freelancerInfo".
+ */
+export interface ConsultantInfoFreelancerInfo {
+  id: number;
+  expertise?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  licenseImage?: (number | Media)[] | null;
+  rate?: string | null;
+  availability?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entityType".
+ */
+export interface EntityType {
+  id: number;
+  type?: string | null;
+  slug?: string | null;
+  slugLock?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobTitle".
+ */
+export interface JobTitle {
+  id: number;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "salaryRange".
+ */
+export interface SalaryRange {
+  id: number;
+  salary?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experience".
+ */
+export interface Experience {
+  id: number;
+  experienceType?: ('fullTime' | 'partTime' | 'internship' | 'remote' | 'hybrid' | 'workFromHome' | 'other') | null;
+  currentCompany?: ('yes' | 'no') | null;
+  company?: string | null;
+  website?: string | null;
+  jobsTitle?: (number | null) | JobTitle;
+  location?: string | null;
+  jobProfile?: string | null;
+  joinLeaveDate?: string | null;
+  skillsUsed?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  itSkillsKnowledge?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  jobSalaryRange?: (number | null) | SalaryRange;
+  summary?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trainerInfo".
+ */
+export interface TrainerInfo {
+  id: number;
+  rate?: string | null;
+  availability?: string | null;
+  trainingTitle?: string | null;
+  trainingObjectives?: string | null;
+  targetAudience?: string | null;
+  trainingMode?: string | null;
+  trainingDuration?: string | null;
+  trainerMaterialsProvided?: string | null;
+  maxGroupSize?: number | null;
+  preferredTrainingTools?: string | null;
+  requiredTrainingSetup?: string | null;
+  materialProvidedBy?: string | null;
+  feedbackProvided?: boolean | null;
+  trainingLanguages?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "socialmedia".
+ */
+export interface Socialmedia {
+  id: number;
+  network?: string | null;
+  username?: string | null;
+  website?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills".
+ */
+export interface Skill {
+  id: number;
+  name?: string | null;
+  url?: string | null;
+  skillImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project".
+ */
+export interface Project {
+  id: number;
+  name?: string | null;
+  description?: string | null;
+  dateRange?: string | null;
+  location?: string | null;
+  website?: string | null;
+  summary?: string | null;
+  keywords?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobLocation".
+ */
+export interface JobLocation {
+  id: number;
+  jobsLocation?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobCategory".
+ */
+export interface JobCategory {
+  id: number;
+  name?: string | null;
+  categoryImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "industySpecialization".
+ */
+export interface IndustySpecialization {
+  id: number;
+  specialization?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "companyInfo".
+ */
+export interface CompanyInfo {
+  id: number;
+  noOfEmployees?: number | null;
+  epfEsicPtRegistrations?: boolean | null;
+  labourLicense?: boolean | null;
+  safetyComplianceCertificates?: boolean | null;
+  labourTaxComplianceDeclaration?: boolean | null;
+  noChildLabourMinimumWageDeclaration?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact".
+ */
+export interface Contact {
+  id: number;
+  contactEmail?: string | null;
+  website?: string | null;
+  phone?: number | null;
+  location?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobQualifications".
+ */
+export interface JobQualification {
+  id: number;
+  qualification: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobSeekerInfo".
+ */
+export interface JobSeekerInfo {
+  id: number;
+  lastCurrentJobTitle?: (number | null) | JobTitle;
+  lastCurrentJobCategory?: (number | null) | JobCategory;
+  experience?: ('fresher' | '0-1' | '0-2' | '2-5' | '5-7' | '7-10' | '10-12' | '12-14' | '14-18' | '18+') | null;
+  jobQualifications?: (number | JobQualification)[] | null;
+  additionalBenifits?: string | null;
+  gender?: string | null;
+  socialStatus?: string | null;
+  maritalStatus?: string | null;
+  dob?: string | null;
+  age?: number | null;
+  noticePeriod?: string | null;
+  languages?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  jobType?: ('fullTime' | 'partTime' | 'internship' | 'remote' | 'hybrid' | 'workFromHome' | 'other') | null;
+  prefferedLocation?: string | null;
+  jobSalaryRange?: (number | null) | SalaryRange;
+  prefferedJobCategory?: (number | null) | JobCategory;
+  comfortableShifts?: string | null;
+  /**
+   * Check if you can start working immediately
+   */
+  readyToWork?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campusPlacementInfo".
+ */
+export interface CampusPlacementInfo {
+  id: number;
+  collegeName?: string | null;
+  accreditation?: string | null;
+  affiliatingUniversity?: string | null;
+  programList?: (number | JobQualification)[] | null;
+  yearOfEstablishment?: number | null;
+  accreditationsAndRankings?: string | null;
+  industryTieUps?: string | null;
+  infrastructure?: string | null;
+  interviewHalls?: boolean | null;
+  auditorium?: boolean | null;
+  techSupport?: boolean | null;
+  recruiterSupport?: boolean | null;
+  totalEligibleStudents?: number | null;
+  averageAcademicPerformance?: string | null;
+  branchWiseStudentCount?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profile".
+ */
+export interface Profile {
+  id: number;
+  email: number | User;
+  type: 'company' | 'consultant-freelancer' | 'trainer' | 'contractor' | 'jobSeeker' | 'campus-placement';
+  fullName: string;
+  slug: string;
+  verified?: boolean | null;
+  companyName?: string | null;
+  website?: string | null;
+  addressRegistered?: {
+    registeredAddress?: string | null;
+    registeredCity?: string | null;
+    registeredState?: string | null;
+    registeredCountry?: string | null;
+  };
+  addressOperational?: {
+    operationalAddress?: string | null;
+    operationalCity?: string | null;
+    operationalState?: string | null;
+    operationalCountry?: string | null;
+  };
+  primaryContactPerson?: {
+    primaryContactPersonEmail?: string | null;
+    primaryContactPersonName?: string | null;
+    primaryContactPersonMobile?: number | null;
+    primaryContactPersonDesignation?: string | null;
+  };
+  secondaryContactPerson?: {
+    secondaryContactPersonEmail?: string | null;
+    secondaryContactPersonName?: string | null;
+    secondaryContactPersonMobile?: number | null;
+    secondaryContactPersonDesignation?: string | null;
+  };
+  industySpecialization?: (number | IndustySpecialization)[] | null;
+  areaOfExpertise?: string | null;
+  totalExperience?: string | null;
+  experienceDetail?: string | null;
+  keyClients?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  industriesServed?:
+    | {
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  nationality?: string | null;
+  entityType?: (number | null) | EntityType;
+  profileImage?: (number | null) | Media;
+  coverImage?: (number | null) | Media;
+  workImages?: (number | Media)[] | null;
+  headline?: string | null;
+  contactDetails?: (number | Contact)[] | null;
+  summary?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  cv?: (number | null) | Media;
+  socialProfiles?: (number | Socialmedia)[] | null;
+  projects?: (number | Project)[] | null;
+  experience?: (number | Experience)[] | null;
+  skills?: (number | Skill)[] | null;
+  companyInfo?: (number | null) | CompanyInfo;
+  'consultantInfo-freelancerInfo'?: (number | null) | ConsultantInfoFreelancerInfo;
+  contractorInfo?: (number | null) | ContractorInfo;
+  trainerInfo?: (number | null) | TrainerInfo;
+  jobSeekerInfo?: (number | null) | JobSeekerInfo;
+  campusPlacementInfo?: (number | null) | CampusPlacementInfo;
+  certifications?: {
+    governmentCertificates?: boolean | null;
+    incorporationCertificate?: boolean | null;
+    incorporationDate?: string | null;
+    pan?: boolean | null;
+    gst?: boolean | null;
+    msmeCertificates?: boolean | null;
+    tradeLicense?: boolean | null;
+    shopAndEstablishmentCertificate?: boolean | null;
+    selfAadharCard?: boolean | null;
+    udhyogAadharCard?: boolean | null;
+    tdsExemptionCertificate?: boolean | null;
+    insuranceCertificate?: boolean | null;
+  };
+  /**
+   * I confirm that the above information is true and correct
+   */
+  confirmation: boolean;
+  /**
+   * I agree to abide by the Privacy & Legal Policy of the Bharatrojgar.info
+   */
+  agreement: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobPost".
+ */
+export interface JobPost {
+  id: number;
+  email: string;
+  profile: number | Profile;
+  jobsTitle: number | JobTitle;
+  category: number | JobCategory;
+  joblocation?: (number | JobLocation)[] | null;
+  jobQualifications?: (number | JobQualification)[] | null;
+  shortDescription: string;
+  jobDescription: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  experience: 'fresher' | '0-1' | '0-2' | '2-5' | '5-7' | '7-10' | '10-12' | '12-14' | '14-18' | '18+';
+  jobSalaryRange?: (number | null) | SalaryRange;
+  quantity?: number | null;
+  jobType: 'fullTime' | 'partTime' | 'internship' | 'remote' | 'hybrid' | 'workFromHome' | 'other';
+  requiredAge?: string | null;
+  gender?: ('male' | 'female' | 'other')[] | null;
+  additionalBenifits?: string | null;
+  noticePeriod?: string | null;
+  entityType?: (number | null) | EntityType;
+  /**
+   * I confirm that the above information is true and correct
+   */
+  confirmation: boolean;
+  /**
+   * I agree to abide by the Privacy & Legal Policy of the Bharatrojgar.info
+   */
+  agreement: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobApplication".
+ */
+export interface JobApplication {
+  id: number;
+  applicantEmail: string;
+  applicantProfile: number | Profile;
+  appliedJob: number | JobPost;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry".
+ */
+export interface Inquiry {
+  id: number;
+  inquiryEmail: string;
+  inquiryName: string;
+  inquiryPhone?: number | null;
+  inquiryMessage: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter".
+ */
+export interface Newsletter {
+  id: number;
+  newsletterEmail: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1030,6 +1645,106 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'faqs';
         value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'blogs';
+        value: number | Blog;
+      } | null)
+    | ({
+        relationTo: 'contractorInfo';
+        value: number | ContractorInfo;
+      } | null)
+    | ({
+        relationTo: 'consultantInfo-freelancerInfo';
+        value: number | ConsultantInfoFreelancerInfo;
+      } | null)
+    | ({
+        relationTo: 'entityType';
+        value: number | EntityType;
+      } | null)
+    | ({
+        relationTo: 'jobTitle';
+        value: number | JobTitle;
+      } | null)
+    | ({
+        relationTo: 'salaryRange';
+        value: number | SalaryRange;
+      } | null)
+    | ({
+        relationTo: 'experience';
+        value: number | Experience;
+      } | null)
+    | ({
+        relationTo: 'trainerInfo';
+        value: number | TrainerInfo;
+      } | null)
+    | ({
+        relationTo: 'socialmedia';
+        value: number | Socialmedia;
+      } | null)
+    | ({
+        relationTo: 'skills';
+        value: number | Skill;
+      } | null)
+    | ({
+        relationTo: 'project';
+        value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'jobLocation';
+        value: number | JobLocation;
+      } | null)
+    | ({
+        relationTo: 'jobCategory';
+        value: number | JobCategory;
+      } | null)
+    | ({
+        relationTo: 'industySpecialization';
+        value: number | IndustySpecialization;
+      } | null)
+    | ({
+        relationTo: 'companyInfo';
+        value: number | CompanyInfo;
+      } | null)
+    | ({
+        relationTo: 'contact';
+        value: number | Contact;
+      } | null)
+    | ({
+        relationTo: 'jobQualifications';
+        value: number | JobQualification;
+      } | null)
+    | ({
+        relationTo: 'jobSeekerInfo';
+        value: number | JobSeekerInfo;
+      } | null)
+    | ({
+        relationTo: 'campusPlacementInfo';
+        value: number | CampusPlacementInfo;
+      } | null)
+    | ({
+        relationTo: 'profile';
+        value: number | Profile;
+      } | null)
+    | ({
+        relationTo: 'jobPost';
+        value: number | JobPost;
+      } | null)
+    | ({
+        relationTo: 'jobApplication';
+        value: number | JobApplication;
+      } | null)
+    | ({
+        relationTo: 'inquiry';
+        value: number | Inquiry;
+      } | null)
+    | ({
+        relationTo: 'newsletter';
+        value: number | Newsletter;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1469,6 +2184,494 @@ export interface FaqsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  name?: T;
+  designation?: T;
+  rating?: T;
+  image?: T;
+  review?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogs_select".
+ */
+export interface BlogsSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  blogImage?: T;
+  hero?:
+    | T
+    | {
+        title?: T;
+        side?: T;
+        variant?: T;
+        description?: T;
+        image?: T;
+      };
+  pageContent?:
+    | T
+    | {
+        content?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contractorInfo_select".
+ */
+export interface ContractorInfoSelect<T extends boolean = true> {
+  industryType?: T;
+  services?: T;
+  licenseImage?: T;
+  rate?: T;
+  availability?: T;
+  epfEsicPtRegistrations?: T;
+  labourLicense?: T;
+  safetyComplianceCertificates?: T;
+  labourTaxComplianceDeclaration?: T;
+  noChildLabourMinimumWageDeclaration?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "consultantInfo-freelancerInfo_select".
+ */
+export interface ConsultantInfoFreelancerInfoSelect<T extends boolean = true> {
+  expertise?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  licenseImage?: T;
+  rate?: T;
+  availability?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entityType_select".
+ */
+export interface EntityTypeSelect<T extends boolean = true> {
+  type?: T;
+  slug?: T;
+  slugLock?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobTitle_select".
+ */
+export interface JobTitleSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "salaryRange_select".
+ */
+export interface SalaryRangeSelect<T extends boolean = true> {
+  salary?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experience_select".
+ */
+export interface ExperienceSelect<T extends boolean = true> {
+  experienceType?: T;
+  currentCompany?: T;
+  company?: T;
+  website?: T;
+  jobsTitle?: T;
+  location?: T;
+  jobProfile?: T;
+  joinLeaveDate?: T;
+  skillsUsed?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  itSkillsKnowledge?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  jobSalaryRange?: T;
+  summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "trainerInfo_select".
+ */
+export interface TrainerInfoSelect<T extends boolean = true> {
+  rate?: T;
+  availability?: T;
+  trainingTitle?: T;
+  trainingObjectives?: T;
+  targetAudience?: T;
+  trainingMode?: T;
+  trainingDuration?: T;
+  trainerMaterialsProvided?: T;
+  maxGroupSize?: T;
+  preferredTrainingTools?: T;
+  requiredTrainingSetup?: T;
+  materialProvidedBy?: T;
+  feedbackProvided?: T;
+  trainingLanguages?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "socialmedia_select".
+ */
+export interface SocialmediaSelect<T extends boolean = true> {
+  network?: T;
+  username?: T;
+  website?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "skills_select".
+ */
+export interface SkillsSelect<T extends boolean = true> {
+  name?: T;
+  url?: T;
+  skillImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project_select".
+ */
+export interface ProjectSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  dateRange?: T;
+  location?: T;
+  website?: T;
+  summary?: T;
+  keywords?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobLocation_select".
+ */
+export interface JobLocationSelect<T extends boolean = true> {
+  jobsLocation?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobCategory_select".
+ */
+export interface JobCategorySelect<T extends boolean = true> {
+  name?: T;
+  categoryImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "industySpecialization_select".
+ */
+export interface IndustySpecializationSelect<T extends boolean = true> {
+  specialization?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "companyInfo_select".
+ */
+export interface CompanyInfoSelect<T extends boolean = true> {
+  noOfEmployees?: T;
+  epfEsicPtRegistrations?: T;
+  labourLicense?: T;
+  safetyComplianceCertificates?: T;
+  labourTaxComplianceDeclaration?: T;
+  noChildLabourMinimumWageDeclaration?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact_select".
+ */
+export interface ContactSelect<T extends boolean = true> {
+  contactEmail?: T;
+  website?: T;
+  phone?: T;
+  location?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobQualifications_select".
+ */
+export interface JobQualificationsSelect<T extends boolean = true> {
+  qualification?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobSeekerInfo_select".
+ */
+export interface JobSeekerInfoSelect<T extends boolean = true> {
+  lastCurrentJobTitle?: T;
+  lastCurrentJobCategory?: T;
+  experience?: T;
+  jobQualifications?: T;
+  additionalBenifits?: T;
+  gender?: T;
+  socialStatus?: T;
+  maritalStatus?: T;
+  dob?: T;
+  age?: T;
+  noticePeriod?: T;
+  languages?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  jobType?: T;
+  prefferedLocation?: T;
+  jobSalaryRange?: T;
+  prefferedJobCategory?: T;
+  comfortableShifts?: T;
+  readyToWork?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "campusPlacementInfo_select".
+ */
+export interface CampusPlacementInfoSelect<T extends boolean = true> {
+  collegeName?: T;
+  accreditation?: T;
+  affiliatingUniversity?: T;
+  programList?: T;
+  yearOfEstablishment?: T;
+  accreditationsAndRankings?: T;
+  industryTieUps?: T;
+  infrastructure?: T;
+  interviewHalls?: T;
+  auditorium?: T;
+  techSupport?: T;
+  recruiterSupport?: T;
+  totalEligibleStudents?: T;
+  averageAcademicPerformance?: T;
+  branchWiseStudentCount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "profile_select".
+ */
+export interface ProfileSelect<T extends boolean = true> {
+  email?: T;
+  type?: T;
+  fullName?: T;
+  slug?: T;
+  verified?: T;
+  companyName?: T;
+  website?: T;
+  addressRegistered?:
+    | T
+    | {
+        registeredAddress?: T;
+        registeredCity?: T;
+        registeredState?: T;
+        registeredCountry?: T;
+      };
+  addressOperational?:
+    | T
+    | {
+        operationalAddress?: T;
+        operationalCity?: T;
+        operationalState?: T;
+        operationalCountry?: T;
+      };
+  primaryContactPerson?:
+    | T
+    | {
+        primaryContactPersonEmail?: T;
+        primaryContactPersonName?: T;
+        primaryContactPersonMobile?: T;
+        primaryContactPersonDesignation?: T;
+      };
+  secondaryContactPerson?:
+    | T
+    | {
+        secondaryContactPersonEmail?: T;
+        secondaryContactPersonName?: T;
+        secondaryContactPersonMobile?: T;
+        secondaryContactPersonDesignation?: T;
+      };
+  industySpecialization?: T;
+  areaOfExpertise?: T;
+  totalExperience?: T;
+  experienceDetail?: T;
+  keyClients?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  industriesServed?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  nationality?: T;
+  entityType?: T;
+  profileImage?: T;
+  coverImage?: T;
+  workImages?: T;
+  headline?: T;
+  contactDetails?: T;
+  summary?: T;
+  cv?: T;
+  socialProfiles?: T;
+  projects?: T;
+  experience?: T;
+  skills?: T;
+  companyInfo?: T;
+  'consultantInfo-freelancerInfo'?: T;
+  contractorInfo?: T;
+  trainerInfo?: T;
+  jobSeekerInfo?: T;
+  campusPlacementInfo?: T;
+  certifications?:
+    | T
+    | {
+        governmentCertificates?: T;
+        incorporationCertificate?: T;
+        incorporationDate?: T;
+        pan?: T;
+        gst?: T;
+        msmeCertificates?: T;
+        tradeLicense?: T;
+        shopAndEstablishmentCertificate?: T;
+        selfAadharCard?: T;
+        udhyogAadharCard?: T;
+        tdsExemptionCertificate?: T;
+        insuranceCertificate?: T;
+      };
+  confirmation?: T;
+  agreement?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobPost_select".
+ */
+export interface JobPostSelect<T extends boolean = true> {
+  email?: T;
+  profile?: T;
+  jobsTitle?: T;
+  category?: T;
+  joblocation?: T;
+  jobQualifications?: T;
+  shortDescription?: T;
+  jobDescription?: T;
+  experience?: T;
+  jobSalaryRange?: T;
+  quantity?: T;
+  jobType?: T;
+  requiredAge?: T;
+  gender?: T;
+  additionalBenifits?: T;
+  noticePeriod?: T;
+  entityType?: T;
+  confirmation?: T;
+  agreement?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jobApplication_select".
+ */
+export interface JobApplicationSelect<T extends boolean = true> {
+  applicantEmail?: T;
+  applicantProfile?: T;
+  appliedJob?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry_select".
+ */
+export interface InquirySelect<T extends boolean = true> {
+  inquiryEmail?: T;
+  inquiryName?: T;
+  inquiryPhone?: T;
+  inquiryMessage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter_select".
+ */
+export interface NewsletterSelect<T extends boolean = true> {
+  newsletterEmail?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1928,6 +3131,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'faqs';
           value: number | Faq;
+        } | null)
+      | ({
+          relationTo: 'blogs';
+          value: number | Blog;
         } | null);
     global?: string | null;
     user?: (number | null) | User;

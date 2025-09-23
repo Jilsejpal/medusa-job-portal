@@ -1,10 +1,8 @@
-import { MoveUpRight } from 'lucide-react'
 import React from 'react'
-import Link from 'next/link'
 import { ImageMedia } from '../Media/ImageMedia'
-import CustomButton from '../CustomButton'
 import { Media, Page, Post } from '@/payload-types'
 import RichText from '../RichText'
+import CustomLinkButton from '../CustomLinkButton'
 
 type Props = {
   richText:
@@ -72,7 +70,7 @@ const HowItWorks = ({ richText, buttonLink, steps, image }: Props) => {
             )}
             {buttonLink &&
               buttonLink.map((item) => {
-                return <CustomButton link={item} key={item.id} />
+                return <CustomLinkButton link={item} key={item.id} />
               })}
             <ImageMedia resource={image} imgClassName="rounded-3xl lg:hidden flex" />
           </div>

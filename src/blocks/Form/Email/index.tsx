@@ -4,35 +4,60 @@ import type { FieldErrorsImpl, FieldValues, UseFormRegister } from 'react-hook-f
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import React from 'react'
-
 import { Error } from '../Error'
 import { Width } from '../Width'
+import { RulesFromPayload } from '../Component'
+import { mapRules } from '@/utilities/rules'
 
 export const Email: React.FC<
   EmailField & {
     errors: Partial<FieldErrorsImpl>
     register: UseFormRegister<FieldValues>
+    rules: RulesFromPayload
+    localName: string
+    placeholder: string
+    disabled: boolean
   }
-> = ({ name, defaultValue, errors, label, register, required, width }) => {
+> = ({
+  name,
+  defaultValue,
+  width,
+  register,
+  errors,
+  rules,
+  label,
+  localName,
+  placeholder,
+  disabled,
+}) => {
+  const appliedRules = mapRules(rules)
   return (
     <Width width={width}>
-      <Label htmlFor={name}>
-        {label}
-
-        {required && (
-          <span className="required">
-            * <span className="sr-only">(required)</span>
-          </span>
-        )}
-      </Label>
-      <Input
-        defaultValue={defaultValue}
-        id={name}
-        type="text"
-        {...register(name, { pattern: /^\S[^\s@]*@\S+$/, required })}
-      />
-
-      {errors[name] && <Error name={name} />}
+      <div className="flex flex-col gap-2">
+        <div className="flex gap-1 h-4">
+          <Label htmlFor={name}>
+            {label}{' '}
+            {appliedRules?.required?.value === 'true' && (
+              <span className="required text-red-500">
+                * <span className="sr-only">(required)</span>
+              </span>
+            )}
+          </Label>
+        </div>
+        <div>
+          <Input
+            defaultValue={defaultValue}
+            id={name}
+            type="email"
+            placeholder={placeholder}
+            {...register(name, appliedRules)}
+            disabled={disabled}
+          />
+          {(errors[name] || errors[localName]) && (
+            <Error errors={errors} name={localName || name} />
+          )}
+        </div>
+      </div>
     </Width>
   )
 }
