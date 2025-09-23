@@ -1,7 +1,7 @@
 import { Blog } from '@/payload-types'
 import React from 'react'
 import BlogCard from '../BlogCard'
-import { listBlogs } from '@/lib/data/blog'
+import { listBlogs } from '@/lib/data/blogs'
 
 type Props = {
   blog: Blog
